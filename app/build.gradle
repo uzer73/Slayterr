@@ -1,0 +1,41 @@
+plugins {
+    id 'com.android.application'
+}
+
+def keystore = System.getenv('KEYSTORE_FILE')
+
+android {
+    namespace = 'app.slayter.study'
+    compileSdk = 36
+
+    defaultConfig {
+        applicationId = 'app.slayter.study'   // Play'e ilk yüklemeden sonra değiştirilemez
+        minSdk = 26
+        targetSdk = 36
+        versionCode = 3                        // her yeni yüklemede 1 artır
+        versionName = '1.2'
+    }
+
+    signingConfigs {
+        upload {
+            if (keystore) {
+                storeFile = file(keystore)
+                storePassword = System.getenv('KEYSTORE_PASSWORD')
+                keyAlias = 'upload'
+                keyPassword = System.getenv('KEYSTORE_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled = false
+            if (keystore) signingConfig = signingConfigs.upload
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+}
